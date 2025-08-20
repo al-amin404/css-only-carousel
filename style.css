@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(1, 1, 17);
+    margin: 3rem;
+}
+
+.carousel{
+    margin: 3rem auto;
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1000px;
+    overflow-x: hidden;
+    scrollbar-width: none; /* For Firefox */
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    anchor-name: --carousel;
+    scroll-marker-group: after; /* currently available only on chromium browsers */
+}
+
+.carousel::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.card::scroll-marker {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: rgb(98, 96, 109);
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.card::scroll-marker:target-current {
+    background-color: whitesmoke;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none; /* For Chrome, Safari, and Opera */
+}
+
+.carousel::scroll-button(right), .carousel::scroll-button(left) {
+    content: ">";
+    border: none;
+    border-radius: 50%;
+    background-color: slateblue;
+    height: 40px;
+    width: 40px;
+    font-size: 2rem;
+    color: white;
+    font-family: Consolas;
+    padding-left: 0.5rem;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel;
+    position-area: right center;
+    translate: -50%;
+}
+
+.carousel::scroll-button(left) {
+    content: "<";
+    padding-right: 0.5rem;
+    position-area: left center;
+    translate: 50%;
+}
+
+.carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+.card {
+    flex: 0 0 320px;
+    /* height: 12rem; */
+    aspect-ratio: 4/3;
+    background-color: gray;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    align-content: center;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 512px) {
+    .card {
+        flex: 0 0 100%;
+    }
+}
